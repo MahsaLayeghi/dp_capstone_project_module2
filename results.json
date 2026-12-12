@@ -1,0 +1,59 @@
+{
+  "cuda_available": true,
+  "rows": [
+    {
+      "device": "cpu",
+      "batch_size": 1,
+      "mean_latency_ms": 0.611,
+      "throughput_img_s": 1636.2
+    },
+    {
+      "device": "cpu",
+      "batch_size": 16,
+      "mean_latency_ms": 2.499,
+      "throughput_img_s": 6402.0
+    },
+    {
+      "device": "cpu",
+      "batch_size": 64,
+      "mean_latency_ms": 7.124,
+      "throughput_img_s": 8983.4
+    },
+    {
+      "device": "cpu",
+      "batch_size": 256,
+      "mean_latency_ms": 37.193,
+      "throughput_img_s": 6882.9
+    },
+    {
+      "device": "cuda",
+      "batch_size": 1,
+      "mean_latency_ms": 0.38,
+      "throughput_img_s": 2629.6
+    },
+    {
+      "device": "cuda",
+      "batch_size": 16,
+      "mean_latency_ms": 0.395,
+      "throughput_img_s": 40528.5
+    },
+    {
+      "device": "cuda",
+      "batch_size": 64,
+      "mean_latency_ms": 0.548,
+      "throughput_img_s": 116854.8
+    },
+    {
+      "device": "cuda",
+      "batch_size": 256,
+      "mean_latency_ms": 1.951,
+      "throughput_img_s": 131216.5
+    }
+  ],
+  "batch_sizes": [
+    1,
+    16,
+    64,
+    256
+  ]
+}

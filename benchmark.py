@@ -53,16 +53,30 @@ def load_or_train_fallback():
 
 def bench_inference(model, device: str, batch_size: int, n_warmup: int, n_repeats: int):
     """Return the MEAN forward-pass latency in ms for `batch_size` on `device`.
-
-    Timing gotchas:
-      - The model is ALREADY on `device`. You need to create x on `device` too.
-      - If device == 'cuda', call torch.cuda.synchronize() BEFORE starting the
-        timer AND BEFORE stopping it, on EVERY repeat.
-      - Warmup passes are excluded from the returned mean.
-      - All forward passes inside torch.no_grad().
     """
     # TODO: implement
-    raise NotImplementedError("implement bench_inference()")
+    #raise NotImplementedError("implement bench_inference()")
+
+    x = torch.randn(batch_size, 1, 28, 28, device=device)
+    total_seconds = 0.0
+
+    with torch.no_grad():
+        for _ in range(n_warmup):
+            model(x)
+
+        for _ in range(n_repeats):
+            if device == "cuda":
+                torch.cuda.synchronize()
+
+            start = time.perf_counter()
+            model(x)
+
+            if device == "cuda":
+                torch.cuda.synchronize()
+
+            total_seconds += time.perf_counter() - start
+
+    return (total_seconds / n_repeats) * 1000
 
 
 def throughput_per_second(mean_ms: float, batch_size: int) -> float:
